@@ -1,0 +1,10 @@
+.git
+.env
+__pycache__
+*.pyc
+*.log
+*.png
+.DS_Store
+opencode.json
+build_history.py
+build_snapshot.py

@@ -1,0 +1,28 @@
+name: spx-dashboard
+
+services:
+  dashboard:
+    build: .
+    image: spx-dashboard:local
+    container_name: spx-dashboard
+    restart: unless-stopped
+    ports:
+      - "${SPX_BIND_IP:-127.0.0.1}:${SPX_HOST_PORT:-8000}:8000"
+    dns:
+      - 192.168.1.1
+    environment:
+      SPX_HOST: 0.0.0.0
+      SPX_PORT: "8000"
+      PYTHONDONTWRITEBYTECODE: "1"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
